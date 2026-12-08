@@ -12,6 +12,18 @@ import {
   Route,
   GitBranch,
   Smartphone,
+  ShieldCheck,
+  Workflow,
+  LockKeyhole,
+  Webhook,
+  Server,
+  TestTube2,
+  Layers,
+  Zap,
+  CreditCard,
+  Cloud,
+  Container,
+  CloudUpload,
 } from "lucide-react";
 
 import Navbar from "../components/Navbar";
@@ -22,82 +34,165 @@ import Footer from "../components/Footer";
 import portrait from "../assets/sylvanus-portrait.png";
 import cv from "../assets/Sylvanus-Anang-CV.pdf";
 
-
-  const skills = [
+const skills = [
   {
-    name: "HTML5",
-    category: "Structure",
-    description: "Building accessible and well-structured web pages.",
-    icon: Globe,
-  },
-  {
-    name: "CSS3",
-    category: "Styling",
-    description: "Creating responsive layouts and polished interfaces.",
-    icon: Palette,
-  },
-  {
-    name: "JavaScript",
-    category: "Programming",
-    description: "Building interactive and dynamic web applications.",
-    icon: Braces,
-  },
-  {
-    name: "React",
+    icon: Code2,
     category: "Frontend",
-    description: "Building reusable components and interactive applications.",
-    icon: Code2,
+    name: "HTML5",
+    description: "Semantic markup and accessible web structures.",
   },
   {
-    name: "Node.js",
-    category: "Backend",
-    description: "Building server-side applications and backend services.",
-    icon: Code2,
+    icon: Palette,
+    category: "Frontend",
+    name: "CSS3",
+    description: "Responsive layouts, animations and polished interfaces.",
   },
   {
-    name: "Express.js",
-    category: "Backend",
-    description: "Creating REST APIs and server-side application logic.",
+    icon: Braces,
+    category: "Programming",
+    name: "JavaScript",
+    description: "Interactive applications and modern JavaScript features.",
+  },
+  {
+    icon: Layers,
+    category: "Frontend",
+    name: "React",
+    description: "Reusable components, hooks and dynamic user interfaces.",
+  },
+  {
     icon: Route,
+    category: "Frontend",
+    name: "Next.js",
+    description: "Full-stack React applications and modern routing.",
   },
   {
-    name: "PostgreSQL",
-    category: "Database",
-    description: "Working with relational databases and structured data.",
+    icon: Braces,
+    category: "Programming",
+    name: "TypeScript",
+    description: "Type-safe application development and maintainable code.",
+  },
+  {
+    icon: Palette,
+    category: "Frontend",
+    name: "Tailwind CSS",
+    description: "Utility-first styling and responsive design systems.",
+  },
+  {
+    icon: Server,
+    category: "Backend",
+    name: "Node.js",
+    description: "Server-side JavaScript and backend application logic.",
+  },
+  {
+    icon: Server,
+    category: "Backend",
+    name: "Express.js",
+    description: "REST APIs, middleware and backend services.",
+  },
+  {
     icon: Database,
+    category: "Backend",
+    name: "Convex",
+    description: "Backend functions, database queries and real-time data.",
   },
   {
+    icon: Database,
+    category: "Backend",
     name: "Supabase",
-    category: "Backend services",
-    description: "Working with authentication, databases and backend services.",
-    icon: Database,
+    description: "Database integration, authentication and backend services.",
   },
   {
+    icon: LockKeyhole,
+    category: "Authentication",
+    name: "Clerk",
+    description: "Authentication, user management and protected routes.",
+  },
+  {
+    icon: Route,
+    category: "Backend",
     name: "REST APIs",
-    category: "Integration",
-    description: "Designing and integrating APIs for full-stack applications.",
-    icon: Globe,
+    description: "API design, integration and request handling.",
   },
   {
-    name: "AWS",
+    icon: Webhook,
+    category: "Backend",
+    name: "Webhooks",
+    description: "Event-driven integrations and secure webhook handling.",
+  },
+  {
+    icon: ShieldCheck,
+    category: "Security",
+    name: "Application Security",
+    description:
+      "Input validation, rate limiting, access control, signature verification and idempotency.",
+  },
+  {
+    icon: Workflow,
+    category: "Automation",
+    name: "n8n",
+    description: "Workflow automation and connecting application services.",
+  },
+  {
+    icon: Sparkles,
+    category: "AI Integration",
+    name: "Gemini AI",
+    description: "Integrating AI capabilities into practical applications.",
+  },
+  {
+    icon: CreditCard,
+    category: "Payments",
+    name: "Paystack",
+    description: "Payment integration and transaction workflows.",
+  },
+  {
+    icon: Database,
+    category: "Database",
+    name: "PostgreSQL",
+    description: "Relational databases, SQL queries and data management.",
+  },
+  {
+    icon: Cloud,
     category: "Cloud",
-    description: "Learning and working with cloud infrastructure and services.",
-    icon: Globe,
+    name: "AWS",
+    description: "Cloud services and infrastructure fundamentals.",
   },
   {
-    name: "Git & GitHub",
-    category: "Version control",
-    description: "Managing code, branches and projects through repositories.",
+    icon: Container,
+    category: "DevOps",
+    name: "Docker",
+    description: "Containerization and consistent application environments.",
+  },
+  {
+    icon: CloudUpload,
+    category: "Deployment",
+    name: "Render",
+    description: "Deploying and hosting backend services and applications.",
+  },
+  {
     icon: GitBranch,
+    category: "Development",
+    name: "Git & GitHub",
+    description: "Version control, collaboration and source code management.",
   },
   {
-    name: "Responsive Design",
-    category: "User experience",
-    description: "Building interfaces that work across different screen sizes.",
+    icon: TestTube2,
+    category: "Development",
+    name: "Testing & Debugging",
+    description: "Testing application logic and troubleshooting issues.",
+  },
+  {
+    icon: Globe,
+    category: "Deployment",
+    name: "Vercel",
+    description: "Deploying and maintaining modern web applications.",
+  },
+  {
     icon: Smartphone,
+    category: "Design",
+    name: "Responsive Design",
+    description: "Building experiences that work across different devices.",
   },
 ];
-
 
 function Home() {
   return (
@@ -110,108 +205,81 @@ function Home() {
           <div className="hero-container">
             <motion.div
               className="hero-copy"
-              initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
+              initial={{ opacity: 0, y: 25 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
             >
-              <p className="hero-eyebrow">
+              <span className="hero-eyebrow">
                 <span className="eyebrow-line" />
                 HELLO, I'M SYLVANUS ANANG
-              </p>
+              </span>
 
               <h1>
-                I build digital
-                <br />
-                experiences that
-                <br />
+                I build digital experiences that{" "}
                 <span className="highlight-text">make an impact.</span>
               </h1>
 
               <p className="hero-description">
-                I'm a full-stack developer passionate about creating
-                beautiful, responsive, and user-friendly web
-                experiences. I build complete applications from
-                the interface to the backend, database, and APIs.
+                I'm a Full-Stack Developer focused on building useful,
+                reliable web applications — from thoughtful user interfaces
+                to backend systems, APIs, databases and integrations.
               </p>
 
               <div className="hero-actions">
                 <a href="#projects" className="primary-button">
                   Explore my work
-                  <ArrowUpRight size={18} />
+                  <ArrowDown size={15} />
                 </a>
 
-                <a
-                  href={cv}
-                  download="Sylvanus-Anang-CV.pdf"
-                  className="secondary-button"
-                >
+                <a href={cv} download className="secondary-button">
                   Download CV
-                  <ArrowUpRight size={17} />
+                  <ArrowUpRight size={15} />
                 </a>
               </div>
 
               <div className="hero-social-proof">
                 <span className="availability-dot" />
-                Available for remote opportunities
+                Open to opportunities
               </div>
             </motion.div>
 
             <motion.div
               className="hero-visual"
-              initial={{ opacity: 0, scale: 0.9, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
             >
               <div className="hero-yellow-shape" />
               <div className="hero-black-shape" />
-              <div className="hero-dots">••••••</div>
+              <div className="hero-dots">••••</div>
 
               <div className="portrait-frame">
-                <img
-                  src={portrait}
-                  alt="Portrait of Sylvanus Anang"
-                />
+                <img src={portrait} alt="Sylvanus Anang" />
               </div>
 
-              <motion.div
-                className="floating-card developer-card"
-                animate={{ y: [0, -10, 0] }}
-                transition={{
-                  duration: 4,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
+              <div className="floating-card developer-card">
                 <div className="floating-icon">
-                  <Code2 size={21} />
+                  <Code2 size={19} />
                 </div>
                 <div>
-                  <strong>Full-stack Developer</strong>
-                  <span>Building for the web</span>
+                  <strong>Full-Stack Developer</strong>
+                  <span>Building with purpose</span>
                 </div>
-              </motion.div>
+              </div>
 
-              <motion.div
-                className="floating-card react-card"
-                animate={{ y: [0, 9, 0] }}
-                transition={{
-                  duration: 4.5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-              >
-                <Sparkles size={20} />
+              <div className="floating-card react-card">
+                <Sparkles size={17} />
                 <div>
-                  <strong>React Developer</strong>
-                  <span>Creating modern interfaces</span>
+                  <strong>Problem Solver</strong>
+                  <span>Always learning</span>
                 </div>
-              </motion.div>
+              </div>
             </motion.div>
           </div>
 
           <a href="#about" className="scroll-indicator">
             <span>SCROLL TO EXPLORE</span>
-            <ArrowDown size={16} />
+            <ArrowDown size={14} />
           </a>
         </section>
 
@@ -219,16 +287,20 @@ function Home() {
         <section className="about-section" id="about">
           <div className="section-container">
             <div className="section-heading">
-              <span className="section-kicker">01 — ABOUT ME</span>
+              <span className="section-kicker">
+                <span className="eyebrow-line" />
+                A LITTLE ABOUT ME
+              </span>
+
               <h2>
-                A little about
-                <span> what I do.</span>
+                Turning ideas into <span>working products.</span>
               </h2>
             </div>
 
             <div className="about-content">
               <div className="about-decoration">
                 <div className="about-yellow-shape" />
+
                 <div className="about-image-placeholder">
                   <img src={portrait} alt="Sylvanus Anang" />
                 </div>
@@ -236,27 +308,32 @@ function Home() {
 
               <div className="about-text">
                 <p className="about-intro">
-                  I'm Sylvanus, a full-stack developer who enjoys
-                  turning ideas into useful digital experiences that solves problems
+                  I enjoy solving real problems through technology and
+                  turning ideas into practical digital products.
                 </p>
 
                 <p>
-                  I work with HTML, CSS, JavaScript, React  Node.js 
-                  , Express.js and AWS to
-                  build responsive websites and applications.
-                  I care about the details — from how a page looks
-                  to how it feels when someone uses it.
+                  I'm a developer who works across the stack, building
+                  responsive interfaces and connecting them to backend
+                  systems that make applications useful.
                 </p>
 
                 <p>
-                  I'm constantly learning, experimenting with
-                  new ideas, and building projects that challenge
-                  me to become a better developer.
+                  My experience includes React, Next.js, TypeScript,
+                  Node.js, Express.js, Convex, Supabase and Clerk. I've
+                  also worked with application security, workflow
+                  automation, webhooks and AI integrations.
                 </p>
 
-                <a href="#projects" className="text-link">
-                  See what I've been building
-                  <ArrowUpRight size={17} />
+                <p>
+                  I care about more than making things look good. I want
+                  to understand how applications work, how data moves
+                  through them and how to make them reliable.
+                </p>
+
+                <a href="#skills" className="text-link">
+                  Explore my technical skills
+                  <ArrowUpRight size={15} />
                 </a>
               </div>
             </div>
@@ -267,13 +344,18 @@ function Home() {
         <section className="skills-section" id="skills">
           <div className="section-container">
             <div className="section-heading">
-              <span className="section-kicker">02 — MY TOOLKIT</span>
+              <span className="section-kicker">
+                <span className="eyebrow-line" />
+                WHAT I WORK WITH
+              </span>
+
               <h2>
-                Skills & <span>technologies.</span>
+                My technical <span>toolkit.</span>
               </h2>
+
               <p className="skills-intro">
-                The tools I use to turn ideas into functional,
-                responsive and engaging web experiences.
+                Technologies and tools I use to build, connect, secure
+                and deploy web applications.
               </p>
             </div>
 
@@ -285,19 +367,19 @@ function Home() {
                   <motion.article
                     className="skill-card"
                     key={skill.name}
-                    initial={{ opacity: 0, y: 25 }}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
+                    viewport={{ once: true }}
                     transition={{
-                      duration: 0.5,
-                      delay: (index % 3) * 0.1,
+                      duration: 0.4,
+                      delay: (index % 3) * 0.06,
                     }}
-                    whileHover={{ y: -6 }}
                   >
                     <div className="skill-card-top">
                       <div className="skill-icon">
                         <Icon size={21} />
                       </div>
+
                       <span>{skill.category}</span>
                     </div>
 
@@ -309,18 +391,22 @@ function Home() {
             </div>
 
             <div className="skills-note">
-              <span className="skills-note-icon">
-                <Sparkles size={17} />
-              </span>
+              <div className="skills-note-icon">
+                <Zap size={19} />
+              </div>
+
               <p>
-                Always learning, always building. I'm continuously
-                expanding my skills through hands-on projects.
+                My toolkit keeps evolving as I build projects, explore
+                new technologies and take on more challenging problems.
               </p>
             </div>
           </div>
         </section>
 
+        {/* PROJECTS */}
         <Projects />
+
+        {/* CONTACT */}
         <Contact />
       </main>
 

@@ -1214,3 +1214,126 @@ img {
     gap: 16px;
   }
 }
+
+
+
+/* PROJECTS — FINAL REFINEMENT */
+
+.project-grid {
+  align-items: stretch;
+  gap: 28px;
+}
+
+.project-card {
+  min-width: 0;
+  border: 1px solid #eeeae0;
+  border-radius: 10px;
+  background: #fff;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 35px #2020200c;
+  border-color: #e5d8a5;
+}
+
+.project-preview {
+  overflow: hidden;
+}
+
+.project-image-wrapper {
+  aspect-ratio: 16 / 10;
+  background: #f5f4ef;
+}
+
+.project-image-wrapper img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.project-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.project-details h3 {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+
+.project-details p {
+  min-height: 80px;
+}
+
+.project-tags {
+  margin-bottom: 20px;
+}
+
+.project-links {
+  margin-top: auto;
+  padding-top: 17px;
+}
+
+/* Subtle distinction for flagship projects */
+
+.featured-project {
+  border-color: #e7dfc4;
+}
+
+.featured-project .project-number {
+  color: #bd9600;
+}
+
+.project-category {
+  line-height: 1.6;
+}
+
+/* Responsive refinements */
+
+@media (max-width: 700px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .project-details p {
+    min-height: auto;
+  }
+
+  .project-details {
+    padding: 20px;
+  }
+}
+
+
+
+
+.skill-card {
+  min-height: 185px;
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-card h3 {
+  letter-spacing: -0.3px;
+}
+
+.skill-card p {
+  flex: 1;
+}
+
+.skill-card-top > span {
+  text-align: right;
+  line-height: 1.4;
+}
+
+@media (max-width: 500px) {
+  .skill-card {
+    min-height: auto;
+  }
+}

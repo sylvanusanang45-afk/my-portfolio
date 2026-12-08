@@ -1,21 +1,30 @@
+
 import { motion } from "motion/react";
 import { ArrowUpRight, GitBranch, ExternalLink } from "lucide-react";
 
-import novacartPreview from "../assets/novacart-preview.png";
+import fraudlensPreview from "../assets/fraudlens-preview.png";
 import humanizerPreview from "../assets/humanizer-preview.png";
+import novacartPreview from "../assets/novacart-preview.png";
+import lendloopPreview from "../assets/lendloop-preview.png";
 import todoPreview from "../assets/todo-preview.png";
 
 const projects = [
   {
     number: "01",
-    name: "NovaCart",
-    category: "FEATURED PROJECT · E-COMMERCE",
+    name: "FraudLens",
+    category: "FEATURED PROJECT · SECURITY & FRAUD DETECTION",
     description:
-      "A full-stack e-commerce application with user authentication, product management, shopping cart, wishlist, order history, Paystack payments and an AI shopping assistant.",
-    image: novacartPreview,
-    technologies: ["React", "Supabase", "JavaScript", "Paystack"],
-    live: "https://novacart-mauve.vercel.app",
-    github: "https://github.com/sylvanusanang45-afk/novacart",
+      "A fraud detection platform designed to help users identify suspicious messages, links, and potential scams. Combines rule-based risk analysis, threat indicators, URL and contact extraction, and a backend API with request validation and rate limiting.",
+    image: fraudlensPreview,
+    technologies: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "JavaScript",
+      "REST API",
+    ],
+    live: "https://fraudlens-kappa.vercel.app",
+    github: "https://github.com/sylvanusanang45-afk/fraudlens",
     featured: true,
   },
   {
@@ -23,7 +32,7 @@ const projects = [
     name: "Humanizer",
     category: "AI WRITING ASSISTANT",
     description:
-      "An AI-powered writing application that helps users humanize text, analyze their writing voice, and manage their writing history.",
+      "An AI-powered writing application that helps users humanize text, analyze their writing voice, generate alternative versions, and manage saved writing and history.",
     image: humanizerPreview,
     technologies: ["React", "Express.js", "Supabase", "Gemini AI"],
     live: "https://humanizer-mu-eight.vercel.app",
@@ -32,10 +41,40 @@ const projects = [
   },
   {
     number: "03",
+    name: "NovaCart",
+    category: "E-COMMERCE · FULL-STACK APPLICATION",
+    description:
+      "A full-stack e-commerce application with user authentication, product management, shopping cart, wishlist, order history, Paystack payments, and an AI shopping assistant.",
+    image: novacartPreview,
+    technologies: ["React", "Supabase", "JavaScript", "Paystack"],
+    live: "https://novacart-mauve.vercel.app",
+    github: "https://github.com/sylvanusanang45-afk/novacart",
+    featured: false,
+  },
+  {
+    number: "04",
+    name: "LendLoop",
+    category: "FEATURED PROJECT · FULL-STACK MARKETPLACE",
+    description:
+      "A community-powered tool-lending marketplace where people can list equipment, discover tools, and manage borrowing requests. Features secure authentication, real-time data management, booking workflows, loan tracking, and automated overdue-loan notifications.",
+    image: lendloopPreview,
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Convex",
+      "Clerk",
+      "Tailwind CSS",
+    ],
+    live: "https://lendloop-sylver.vercel.app",
+    github: "https://github.com/sylvanusanang45-afk/lendloop",
+    featured: true,
+  },
+  {
+    number: "05",
     name: "Todo App",
     category: "TASK MANAGEMENT",
     description:
-      "A task management application that allows users to manage their tasks with authentication and persistent data storage.",
+      "A task management application that allows users to organize and manage tasks with authentication and persistent data storage.",
     image: todoPreview,
     technologies: ["React", "Supabase", "CSS"],
     live: "https://my-react-app-eight-weld.vercel.app/",
@@ -62,8 +101,9 @@ function Projects() {
           </h2>
 
           <p className="projects-intro">
-            A selection of projects where ideas become real,
-            functional digital experiences.
+            From security-focused applications to full-stack platforms
+            and AI-powered tools, here's a selection of problems I've
+            worked on and the solutions I've built.
           </p>
         </motion.div>
 
@@ -77,7 +117,7 @@ function Projects() {
               initial={{ opacity: 0, y: 35 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.6, delay: index * 0.15 }}
+              transition={{ duration: 0.6, delay: index * 0.12 }}
             >
               <div className="project-preview">
                 <div className="browser-bar">
@@ -96,6 +136,7 @@ function Projects() {
                   <img
                     src={project.image}
                     alt={`${project.name} application preview`}
+                    loading="lazy"
                   />
                 </div>
               </div>
@@ -123,7 +164,7 @@ function Projects() {
                   <a
                     href={project.live}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     Live preview
                     <ExternalLink size={14} />
@@ -132,7 +173,7 @@ function Projects() {
                   <a
                     href={project.github}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     Source code
                     <GitBranch size={15} />
@@ -155,7 +196,7 @@ function Projects() {
           <a
             href="https://github.com/sylvanusanang45-afk"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="github-link"
           >
             Explore my GitHub
